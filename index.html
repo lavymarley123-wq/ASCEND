@@ -3,306 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d3a">
 <title>ASCEND | Student Success</title>
 <style>
-:root {
-  --navy:#101d3a;
-  --gold:#d6a84b;
-  --light:#f4f6fb;
-  --white:#ffffff;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:var(--navy);
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo {font-size:25px;font-weight:bold;letter-spacing:3px}
-.logo span {color:var(--gold)}
-nav {display:flex;gap:18px;flex-wrap:wrap}
-nav button {
-  background:none;border:0;color:white;
-  cursor:pointer;font-size:14px;
-}
-nav button:hover {color:var(--gold)}
-.hero {
-  background:var(--navy);
-  color:white;
-  padding:75px 8%;
-  text-align:center;
-}
-.hero h1 {font-size:clamp(36px,7vw,64px);margin:0 0 15px}
-.hero h1 span {color:var(--gold)}
-.hero p {color:#dbe3f3;font-size:18px}
-.btn {
-  background:var(--gold);color:var(--navy);
-  border:0;padding:13px 23px;border-radius:8px;
-  font-weight:bold;cursor:pointer;margin-top:15px;
-}
-main {max-width:1100px;margin:auto;padding:35px 20px}
-h2 {margin-bottom:8px}
-.subtitle {color:#64748b;margin-bottom:25px}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.card {
-  background:white;padding:23px;border-radius:14px;
-  box-shadow:0 3px 14px #101d3a10;
-}
-.card h3 {margin-top:0}
-.icon {font-size:27px}
-input,textarea {
-  width:100%;padding:12px;margin:8px 0;
-  border:1px solid #d5dbea;border-radius:7px;
-  font:inherit;
-}
-.action {
-  background:var(--navy);color:white;
-  border:0;border-radius:7px;padding:11px 16px;
-  cursor:pointer;margin-top:5px;
-}
-.item {
-  padding:12px;border-bottom:1px solid #e6eaf1;
-  display:flex;align-items:center;gap:10px;
-}
-.item span {flex:1}
-.delete {border:0;background:none;color:#b45353;cursor:pointer}
-section.page {display:none}
-section.page.active {display:block}
-.welcome {margin-bottom:25px}
-footer {
-  background:var(--navy);color:#dbe3f3;
-  text-align:center;padding:25px;margin-top:35px;
-}
-footer strong {color:var(--gold)}
+:root{--navy:#101d3a;--navy2:#1b2d52;--gold:#d6a84b;--light:#f4f6fb;--white:#fff;--muted:#64748b;--line:#e6eaf1;--green:#16794b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--navy)}
+header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #101d3a22}
+.logo{font-size:25px;font-weight:bold;letter-spacing:3px}.logo span{color:var(--gold)}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:white;cursor:pointer;font-size:13px;padding:9px 10px;border-radius:7px}
+nav button:hover,nav button.selected{background:#ffffff18;color:var(--gold)}
+.hero{background:linear-gradient(135deg,var(--navy),#243b68);color:white;padding:75px 8%;text-align:center}
+.hero h1{font-size:clamp(36px,7vw,64px);margin:0 0 15px}.hero h1 span{color:var(--gold)}
+.hero p{color:#dbe3f3;font-size:18px;line-height:1.5}
+.btn,.action{background:var(--gold);color:var(--navy);border:0;padding:12px 19px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px}
+.action{background:var(--navy);color:white}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e7bd69;outline-offset:2px}
+main{max-width:1120px;margin:auto;padding:32px 20px}
+h1{font-size:clamp(27px,4vw,38px);margin:0 0 8px}h2{margin:0 0 8px}h3{margin-top:0}
+.subtitle{color:var(--muted);margin:0 0 24px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;padding:21px;border-radius:14px;box-shadow:0 3px 14px #101d3a10;border:1px solid #edf0f6}
+.card p{color:var(--muted);line-height:1.5}.icon{font-size:27px}
+.stat{font-size:34px;font-weight:bold;margin:8px 0 2px}
+section.page{display:none}section.page.active{display:block}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #d5dbea;border-radius:7px;font:inherit;background:white;color:var(--navy)}
+textarea{min-height:90px;resize:vertical}
+.item{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.item span{flex:1;overflow-wrap:anywhere}.item input[type=checkbox]{width:auto;margin:0}
+.delete{border:0;background:none;color:#b45353;cursor:pointer;padding:8px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}
+.progress{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--gold);width:0%;transition:width .2s}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.badge-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;text-align:center}
+.badge-card .medal{font-size:32px}.badge-card.locked{opacity:.48;filter:grayscale(1)}
+.badge-card strong{display:block;margin:7px 0}.small{font-size:12px;color:var(--muted)}
+.challenge{border-left:4px solid var(--gold)}
+.pill{display:inline-block;background:#f7f0df;color:#765516;border-radius:99px;padding:5px 9px;font-size:12px;font-weight:bold}
+.empty{color:var(--muted);padding:14px 0;font-size:14px}
+footer{background:var(--navy);color:#dbe3f3;text-align:center;padding:25px;margin-top:35px}
+footer strong{color:var(--gold)}
+.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#684d18;padding:13px 15px;border-radius:10px;line-height:1.5;margin:15px 0}
+@media(max-width:650px){header{position:static;padding:15px 5%}nav{width:100%}nav button{flex:1 1 28%}.hero{padding:55px 6%}main{padding:25px 15px}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">ASCEND<span>.</span></div>
-  <nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('dashboard')">Dashboard</button>
-    <button onclick="showPage('goals')">Goals</button>
-    <button onclick="showPage('study')">Study Center</button>
-    <button onclick="showPage('awards')">Achievements</button>
-    <button onclick="showPage('planner')">Planner</button>
+  <nav aria-label="Main navigation">
+    <button class="selected" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('dashboard',this)">Dashboard</button>
+    <button onclick="showPage('goals',this)">Goals</button>
+    <button onclick="showPage('study',this)">Study</button>
+    <button onclick="showPage('awards',this)">Achievements</button>
+    <button onclick="showPage('challenges',this)">Challenges</button>
+    <button onclick="showPage('portfolio',this)">Portfolio</button>
+    <button onclick="showPage('planner',this)">Planner</button>
   </nav>
 </header>
 
 <section id="home" class="page active">
   <div class="hero">
     <h1>Your potential<br>has <span>no ceiling.</span></h1>
-    <p>Learn. Grow. Lead. Achieve.</p>
-    <p>A smarter way to organize your student journey.</p>
-    <button class="btn" onclick="showPage('dashboard')">
-      Explore ASCEND →
-    </button>
+    <p>Learn. Grow. Lead. Achieve.<br>A smarter way to organize your student journey.</p>
+    <button class="btn" onclick="showPage('dashboard')">Explore ASCEND →</button>
   </div>
   <main>
-    <h2>Everything you need to grow.</h2>
-    <p class="subtitle">One platform. Endless possibilities.</p>
+    <h2>Build progress, one step at a time.</h2>
+    <p class="subtitle">Your goals, learning, accomplishments, and ideas in one place.</p>
     <div class="grid">
-      <div class="card"><div class="icon">🎯</div><h3>Goal Tracker</h3><p>Set goals and celebrate progress.</p></div>
-      <div class="card"><div class="icon">📚</div><h3>Study Center</h3><p>Organize homework and study sessions.</p></div>
-      <div class="card"><div class="icon">🏆</div><h3>Achievements</h3><p>Keep track of your accomplishments.</p></div>
-      <div class="card"><div class="icon">📅</div><h3>Academic Planner</h3><p>Stay organized and plan ahead.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Goal Tracker</h3><p>Set meaningful goals and record your progress.</p></div>
+      <div class="card"><div class="icon">📚</div><h3>Study Center</h3><p>Keep track of assignments and study tasks.</p></div>
+      <div class="card"><div class="icon">🏅</div><h3>Achievement Center</h3><p>Celebrate effort, growth, and accomplishments.</p></div>
+      <div class="card"><div class="icon">🌱</div><h3>Growth Challenges</h3><p>Try small challenges that build positive habits.</p></div>
     </div>
+    <div class="notice"><strong>Start here:</strong> Add one goal, complete one task, and record a project or accomplishment. Your dashboard will update automatically.</div>
   </main>
 </section>
 
-<section id="dashboard" class="page">
-  <main>
-    <div class="welcome">
-      <h1>Student Dashboard</h1>
-      <p class="subtitle">Your journey starts with one step.</p>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>🎯 Goals</h3><h2 id="goalCount">0</h2><p>Goals created</p></div>
-      <div class="card"><h3>📚 Study Tasks</h3><h2 id="taskCount">0</h2><p>Tasks completed</p></div>
-      <div class="card"><h3>🏆 Achievements</h3><h2 id="awardCount">0</h2><p>Achievements recorded</p></div>
-    </div>
-  </main>
-</section>
+<section id="dashboard" class="page"><main>
+  <h1>Student Dashboard</h1><p class="subtitle">A snapshot of your progress. Your growth is more than a number.</p>
+  <div class="grid">
+    <div class="card"><h3>🎯 Goals</h3><div class="stat" id="goalCount">0</div><p>Goals created</p></div>
+    <div class="card"><h3>📚 Study tasks</h3><div class="stat" id="taskCount">0</div><p>Tasks completed</p></div>
+    <div class="card"><h3>🏅 Achievements</h3><div class="stat" id="awardCount">0</div><p>Accomplishments recorded</p></div>
+    <div class="card"><h3>🌟 Badges</h3><div class="stat" id="badgeCount">0</div><p>Milestones unlocked</p></div>
+  </div>
+  <div class="card" style="margin-top:17px"><h3>Study task progress</h3><div class="progress"><div id="taskProgress"></div></div><p id="taskProgressText">0 of 0 tasks completed</p></div>
+  <div class="card" style="margin-top:17px"><h3>Quick start</h3><div class="row"><button class="action" onclick="showPage('goals')">Add a goal</button><button class="action" onclick="showPage('study')">Add a study task</button><button class="action" onclick="showPage('portfolio')">Add a portfolio item</button></div></div>
+</main></section>
 
-<section id="goals" class="page">
-  <main>
-    <h1>🎯 Goal Tracker</h1>
-    <p class="subtitle">Turn your ambitions into action.</p>
-    <div class="card">
-      <h3>Create a goal</h3>
-      <input id="goalInput" placeholder="What do you want to accomplish?">
-      <button class="action" onclick="addItem('goals','goalInput','goalList')">Add Goal</button>
-      <div id="goalList"></div>
-    </div>
-  </main>
-</section>
+<section id="goals" class="page"><main>
+  <h1>🎯 Goal Tracker</h1><p class="subtitle">Turn ambitions into clear next steps.</p>
+  <div class="card"><h3>Create a goal</h3><div class="row"><input id="goalInput" placeholder="What do you want to accomplish?" maxlength="120"><button class="action" onclick="addItem('goals','goalInput','goalList')">Add goal</button></div><div id="goalList"></div></div>
+</main></section>
 
-<section id="study" class="page">
-  <main>
-    <h1>📚 Study Center</h1>
-    <p class="subtitle">Build productive study habits.</p>
-    <div class="card">
-      <h3>Homework and study checklist</h3>
-      <input id="taskInput" placeholder="Enter a study task">
-      <button class="action" onclick="addItem('tasks','taskInput','taskList')">Add Task</button>
-      <div id="taskList"></div>
-    </div>
-  </main>
-</section>
+<section id="study" class="page"><main>
+  <h1>📚 Study Center</h1><p class="subtitle">Organize your learning tasks and celebrate completion.</p>
+  <div class="card"><h3>Homework and study checklist</h3><div class="row"><input id="taskInput" placeholder="Enter a study task" maxlength="120"><button class="action" onclick="addItem('tasks','taskInput','taskList')">Add task</button></div><div id="taskList"></div></div>
+</main></section>
 
-<section id="awards" class="page">
-  <main>
-    <h1>🏆 Achievement Center</h1>
-    <p class="subtitle">Document your accomplishments.</p>
-    <div class="card">
-      <h3>Record an achievement</h3>
-      <input id="awardInput" placeholder="Achievement or award name">
-      <button class="action" onclick="addItem('awards','awardInput','awardList')">Record Achievement</button>
-      <div id="awardList"></div>
-    </div>
-  </main>
-</section>
+<section id="awards" class="page"><main>
+  <h1>🏅 Achievement Center</h1><p class="subtitle">Record awards, milestones, service, and moments of growth.</p>
+  <div class="card"><h3>Record an achievement</h3><div class="row"><input id="awardInput" placeholder="Achievement or award name" maxlength="120"><button class="action" onclick="addItem('awards','awardInput','awardList')">Record</button></div><div id="awardList"></div></div>
+  <h2 style="margin-top:25px">Your badge collection</h2><p class="subtitle">Badges unlock as you use ASCEND.</p><div class="badges" id="badgeGrid"></div>
+</main></section>
 
-<section id="planner" class="page">
-  <main>
-    <h1>📅 Academic Planner</h1>
-    <p class="subtitle">Keep important school tasks organized.</p>
-    <div class="card">
-      <h3>Add an assignment or deadline</h3>
-      <input id="planInput" placeholder="Assignment or event">
-      <input id="planDate" type="date">
-      <button class="action" onclick="addPlan()">Add to Planner</button>
-      <div id="planList"></div>
-    </div>
-  </main>
-</section>
+<section id="challenges" class="page"><main>
+  <h1>🌱 ASCEND Challenges</h1><p class="subtitle">Small, realistic actions can build useful habits. Choose a challenge that works for you.</p>
+  <div class="grid">
+    <div class="card challenge"><span class="pill">7 days</span><h3>📅 Organized Week</h3><p>Spend a few minutes each day checking your planner and choosing a priority.</p><button class="action" onclick="startChallenge('organized')">Start challenge</button></div>
+    <div class="card challenge"><span class="pill">7 days</span><h3>✍️ Writing Practice</h3><p>Write a short reflection, paragraph, or creative idea each day.</p><button class="action" onclick="startChallenge('writing')">Start challenge</button></div>
+    <div class="card challenge"><span class="pill">7 days</span><h3>🗣️ Confident Communication</h3><p>Practice explaining one idea clearly each day, in a comfortable setting.</p><button class="action" onclick="startChallenge('speaking')">Start challenge</button></div>
+  </div>
+  <div class="card" style="margin-top:17px"><h3>Your active challenge</h3><div id="activeChallenge" class="empty">No active challenge yet. Pick one above to begin.</div></div>
+</main></section>
 
-<footer>
-  <strong>ASCEND.</strong>
-  <p>Your potential has no ceiling.</p>
-  <p>Learn. Grow. Lead. Achieve.</p>
-</footer>
+<section id="portfolio" class="page"><main>
+  <h1>🗂️ Student Portfolio</h1><p class="subtitle">Keep a record of projects, creative work, leadership, and community contributions.</p>
+  <div class="card"><h3>Add a portfolio item</h3><input id="portfolioTitle" placeholder="Project or experience title" maxlength="120"><select id="portfolioType"><option>Creative project</option><option>Leadership</option><option>Community service</option><option>Academic project</option><option>Other</option></select><textarea id="portfolioDescription" placeholder="What did you do? What did you learn? (Do not include private information.)" maxlength="500"></textarea><button class="action" onclick="addPortfolio()">Add to portfolio</button><div id="portfolioList"></div></div>
+</main></section>
+
+<section id="planner" class="page"><main>
+  <h1>📅 Academic Planner</h1><p class="subtitle">Keep assignments, events, and deadlines organized.</p>
+  <div class="card"><h3>Add an assignment or event</h3><input id="planInput" placeholder="Assignment or event" maxlength="120"><label for="planDate">Date</label><input id="planDate" type="date"><button class="action" onclick="addPlan()">Add to planner</button><div id="planList"></div></div>
+</main></section>
+
+<footer><strong>ASCEND.</strong><p>Your potential has no ceiling.</p><p>Learn. Grow. Lead. Achieve.</p></footer>
 
 <script>
-const getData = key => JSON.parse(localStorage.getItem(key)||'[]');
-const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
-
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  renderAll();
-  window.scrollTo(0,0);
-}
-
-function addItem(key,inputId,listId) {
-  const input=document.getElementById(inputId);
-  const value=input.value.trim();
-  if(!value)return;
-  const data=getData(key);
-  data.push({text:value,done:false});
-  saveData(key,data);
-  input.value='';
-  renderAll();
-}
-
-function removeItem(key,index) {
-  const data=getData(key);
-  data.splice(index,1);
-  saveData(key,data);
-  renderAll();
-}
-
-function toggleItem(key,index) {
-  const data=getData(key);
-  data[index].done=!data[index].done;
-  saveData(key,data);
-  renderAll();
-}
-
-function renderList(key,id) {
-  const list=document.getElementById(id);
-  if(!list)return;
-  list.innerHTML='';
-  getData(key).forEach((item,index)=>{
-    const row=document.createElement('div');
-    row.className='item';
-    const check=document.createElement('input');
-    check.type='checkbox';
-    check.checked=item.done;
-    check.style.width='auto';
-    check.onchange=()=>toggleItem(key,index);
-    const label=document.createElement('span');
-    label.textContent=item.text;
-    if(item.done)label.style.textDecoration='line-through';
-    const del=document.createElement('button');
-    del.className='delete';
-    del.textContent='Delete';
-    del.onclick=()=>removeItem(key,index);
-    row.append(check,label,del);
-    list.appendChild(row);
-  });
-}
-
-function addPlan() {
-  const input=document.getElementById('planInput');
-  const date=document.getElementById('planDate');
-  if(!input.value.trim())return;
-  const plans=getData('plans');
-  plans.push({text:input.value.trim(),date:date.value});
-  saveData('plans',plans);
-  input.value='';
-  date.value='';
-  renderAll();
-}
-
-function renderPlans() {
-  const list=document.getElementById('planList');
-  if(!list)return;
-  list.innerHTML='';
-  getData('plans').forEach((p,i)=>{
-    const row=document.createElement('div');
-    row.className='item';
-    const label=document.createElement('span');
-    label.textContent=p.text+(p.date?' • '+p.date:'');
-    const del=document.createElement('button');
-    del.className='delete';
-    del.textContent='Delete';
-    del.onclick=()=>{
-      const plans=getData('plans');
-      plans.splice(i,1);
-      saveData('plans',plans);
-      renderAll();
-    };
-    row.append(label,del);
-    list.appendChild(row);
-  });
-}
-
-function renderAll() {
-  renderList('goals','goalList');
-  renderList('tasks','taskList');
-  renderList('awards','awardList');
-  renderPlans();
-  document.getElementById('goalCount').textContent=getData('goals').length;
-  document.getElementById('taskCount').textContent=getData('tasks').filter(x=>x.done).length;
-  document.getElementById('awardCount').textContent=getData('awards').length;
-}
-
+const KEYS=['goals','tasks','awards','plans','portfolio'];
+const getData=key=>{try{return JSON.parse(localStorage.getItem('ascend_'+key)||'[]')}catch(e){return[]}};
+const saveData=(key,data)=>localStorage.setItem('ascend_'+key,JSON.stringify(data));
+function showPage(id,button){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));if(button)button.classList.add('selected');renderAll();window.scrollTo(0,0)}
+function addItem(key,inputId,listId){const input=document.getElementById(inputId),value=input.value.trim();if(!value)return;const data=getData(key);data.push({text:value,done:false,created:Date.now()});saveData(key,data);input.value='';renderAll()}
+function removeItem(key,index){const data=getData(key);data.splice(index,1);saveData(key,data);renderAll()}
+function toggleItem(key,index){const data=getData(key);data[index].done=!data[index].done;saveData(key,data);renderAll()}
+function renderList(key,id){const list=document.getElementById(id);if(!list)return;list.innerHTML='';const data=getData(key);if(!data.length){list.innerHTML='<p class="empty">Nothing here yet. Add your first item above.</p>';return}data.forEach((item,index)=>{const row=document.createElement('div');row.className='item';if(key==='tasks'||key==='goals'){const check=document.createElement('input');check.type='checkbox';check.checked=!!item.done;check.setAttribute('aria-label','Mark '+item.text+' complete');check.onchange=()=>toggleItem(key,index);row.appendChild(check)}const label=document.createElement('span');label.textContent=item.text;if(item.done)label.style.textDecoration='line-through';const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>removeItem(key,index);row.append(label,del);list.appendChild(row)})}
+function addPlan(){const input=document.getElementById('planInput'),date=document.getElementById('planDate');if(!input.value.trim())return;const plans=getData('plans');plans.push({text:input.value.trim(),date:date.value});saveData('plans',plans);input.value='';date.value='';renderAll()}
+function renderPlans(){const list=document.getElementById('planList');if(!list)return;list.innerHTML='';const plans=getData('plans');if(!plans.length){list.innerHTML='<p class="empty">No planner items yet.</p>';return}plans.sort((a,b)=>(a.date||'').localeCompare(b.date||''));plans.forEach((p,i)=>{const row=document.createElement('div');row.className='item';const label=document.createElement('span');label.textContent=p.text+(p.date?' • '+p.date:'');const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>{const all=getData('plans');all.splice(i,1);saveData('plans',all);renderAll()};row.append(label,del);list.appendChild(row)})}
+const badgeDefs=[
+ ['🎯','Goal Setter','Create your first goal',()=>getData('goals').length>=1],
+ ['📚','Learning in Motion','Complete your first study task',()=>getData('tasks').some(x=>x.done)],
+ ['🏅','Milestone Keeper','Record your first achievement',()=>getData('awards').length>=1],
+ ['🌟','Five Goals Strong','Create five goals',()=>getData('goals').length>=5],
+ ['✍️','Portfolio Builder','Add your first portfolio item',()=>getData('portfolio').length>=1],
+ ['🔥','Task Momentum','Complete five study tasks',()=>getData('tasks').filter(x=>x.done).length>=5]
+];
+function renderBadges(){const grid=document.getElementById('badgeGrid');if(!grid)return;grid.innerHTML='';let earned=0;badgeDefs.forEach(([emoji,name,desc,test])=>{const unlocked=test();if(unlocked)earned++;const card=document.createElement('div');card.className='badge-card'+(unlocked?'':' locked');const medal=document.createElement('div');medal.className='medal';medal.textContent=unlocked?emoji:'🔒';const title=document.createElement('strong');title.textContent=name;const detail=document.createElement('div');detail.className='small';detail.textContent=unlocked?'Unlocked!':desc;card.append(medal,title,detail);grid.appendChild(card)});document.getElementById('badgeCount').textContent=earned}
+const challengeNames={organized:'Organized Week',writing:'Writing Practice',speaking:'Confident Communication'};
+function startChallenge(id){localStorage.setItem('ascend_challenge',JSON.stringify({id,days:[],started:new Date().toISOString().slice(0,10)}));renderChallenge()}
+function renderChallenge(){const box=document.getElementById('activeChallenge');if(!box)return;let c;try{c=JSON.parse(localStorage.getItem('ascend_challenge')||'null')}catch(e){}if(!c){box.textContent='No active challenge yet. Pick one above to begin.';return}box.innerHTML='';const title=document.createElement('h3');title.textContent=challengeNames[c.id]||'Your challenge';const desc=document.createElement('p');desc.textContent='Mark one day complete when you have practiced. You can complete the days at your own pace.';const progress=document.createElement('div');progress.className='progress';const bar=document.createElement('div');bar.style.width=(c.days.length/7*100)+'%';progress.appendChild(bar);const count=document.createElement('p');count.textContent=c.days.length+' of 7 days completed';const controls=document.createElement('div');controls.className='row';for(let i=1;i<=7;i++){const b=document.createElement('button');b.className='action';b.textContent=(c.days.includes(i)?'✓ ':'Day ')+i;b.disabled=c.days.includes(i);b.onclick=()=>{c.days.push(i);localStorage.setItem('ascend_challenge',JSON.stringify(c));renderChallenge()};controls.appendChild(b)}box.append(title,desc,progress,count,controls);if(c.days.length===7){const done=document.createElement('p');done.className='pill';done.textContent='Challenge completed. Well done!';box.appendChild(done)}}
+function addPortfolio(){const title=document.getElementById('portfolioTitle'),type=document.getElementById('portfolioType'),desc=document.getElementById('portfolioDescription');if(!title.value.trim())return;const data=getData('portfolio');data.push({title:title.value.trim(),type:type.value,description:desc.value.trim()});saveData('portfolio',data);title.value='';desc.value='';renderPortfolio();renderBadges()}
+function renderPortfolio(){const list=document.getElementById('portfolioList');if(!list)return;list.innerHTML='';const data=getData('portfolio');if(!data.length){list.innerHTML='<p class="empty">Your portfolio is ready for its first project.</p>';return}data.forEach((p,i)=>{const card=document.createElement('div');card.className='item';const content=document.createElement('span');const strong=document.createElement('strong');strong.textContent=p.title;const meta=document.createElement('div');meta.className='small';meta.textContent=p.type+(p.description?' • '+p.description:'');content.append(strong,meta);const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>{const all=getData('portfolio');all.splice(i,1);saveData('portfolio',all);renderPortfolio();renderBadges()};card.append(content,del);list.appendChild(card)})}
+function renderAll(){KEYS.forEach(k=>{if(k==='plans')renderPlans()});renderList('goals','goalList');renderList('tasks','taskList');renderList('awards','awardList');renderPortfolio();renderBadges();renderChallenge();const goals=getData('goals'),tasks=getData('tasks'),awards=getData('awards'),completed=tasks.filter(x=>x.done).length;document.getElementById('goalCount').textContent=goals.length;document.getElementById('taskCount').textContent=completed;document.getElementById('awardCount').textContent=awards.length;document.getElementById('taskProgress').style.width=(tasks.length?completed/tasks.length*100:0)+'%';document.getElementById('taskProgressText').textContent=completed+' of '+tasks.length+' tasks completed'}
 renderAll();
 </script>
 </body>

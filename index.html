@@ -1,167 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d3a">
-<title>ASCEND | Student Success</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASCEND | Academic Performance</title>
 <style>
-:root{--navy:#101d3a;--navy2:#1b2d52;--gold:#d6a84b;--light:#f4f6fb;--white:#fff;--muted:#64748b;--line:#e6eaf1;--green:#16794b}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--navy)}
-header{background:var(--navy);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #101d3a22}
-.logo{font-size:25px;font-weight:bold;letter-spacing:3px}.logo span{color:var(--gold)}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button{background:transparent;border:0;color:white;cursor:pointer;font-size:13px;padding:9px 10px;border-radius:7px}
-nav button:hover,nav button.selected{background:#ffffff18;color:var(--gold)}
-.hero{background:linear-gradient(135deg,var(--navy),#243b68);color:white;padding:75px 8%;text-align:center}
-.hero h1{font-size:clamp(36px,7vw,64px);margin:0 0 15px}.hero h1 span{color:var(--gold)}
-.hero p{color:#dbe3f3;font-size:18px;line-height:1.5}
-.btn,.action{background:var(--gold);color:var(--navy);border:0;padding:12px 19px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px}
-.action{background:var(--navy);color:white}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e7bd69;outline-offset:2px}
-main{max-width:1120px;margin:auto;padding:32px 20px}
-h1{font-size:clamp(27px,4vw,38px);margin:0 0 8px}h2{margin:0 0 8px}h3{margin-top:0}
-.subtitle{color:var(--muted);margin:0 0 24px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:white;padding:21px;border-radius:14px;box-shadow:0 3px 14px #101d3a10;border:1px solid #edf0f6}
-.card p{color:var(--muted);line-height:1.5}.icon{font-size:27px}
-.stat{font-size:34px;font-weight:bold;margin:8px 0 2px}
-section.page{display:none}section.page.active{display:block}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #d5dbea;border-radius:7px;font:inherit;background:white;color:var(--navy)}
-textarea{min-height:90px;resize:vertical}
-.item{padding:12px 2px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.item span{flex:1;overflow-wrap:anywhere}.item input[type=checkbox]{width:auto;margin:0}
-.delete{border:0;background:none;color:#b45353;cursor:pointer;padding:8px}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}
-.progress{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:10px 0}
-.progress>div{height:100%;background:var(--gold);width:0%;transition:width .2s}
-.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
-.badge-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;text-align:center}
-.badge-card .medal{font-size:32px}.badge-card.locked{opacity:.48;filter:grayscale(1)}
-.badge-card strong{display:block;margin:7px 0}.small{font-size:12px;color:var(--muted)}
-.challenge{border-left:4px solid var(--gold)}
-.pill{display:inline-block;background:#f7f0df;color:#765516;border-radius:99px;padding:5px 9px;font-size:12px;font-weight:bold}
-.empty{color:var(--muted);padding:14px 0;font-size:14px}
-footer{background:var(--navy);color:#dbe3f3;text-align:center;padding:25px;margin-top:35px}
-footer strong{color:var(--gold)}
-.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#684d18;padding:13px 15px;border-radius:10px;line-height:1.5;margin:15px 0}
-@media(max-width:650px){header{position:static;padding:15px 5%}nav{width:100%}nav button{flex:1 1 28%}.hero{padding:55px 6%}main{padding:25px 15px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">ASCEND<span>.</span></div>
-  <nav aria-label="Main navigation">
-    <button class="selected" onclick="showPage('home',this)">Home</button>
-    <button onclick="showPage('dashboard',this)">Dashboard</button>
-    <button onclick="showPage('goals',this)">Goals</button>
-    <button onclick="showPage('study',this)">Study</button>
-    <button onclick="showPage('awards',this)">Achievements</button>
-    <button onclick="showPage('challenges',this)">Challenges</button>
-    <button onclick="showPage('portfolio',this)">Portfolio</button>
-    <button onclick="showPage('planner',this)">Planner</button>
-  </nav>
-</header>
-
-<section id="home" class="page active">
-  <div class="hero">
-    <h1>Your potential<br>has <span>no ceiling.</span></h1>
-    <p>Learn. Grow. Lead. Achieve.<br>A smarter way to organize your student journey.</p>
-    <button class="btn" onclick="showPage('dashboard')">Explore ASCEND →</button>
-  </div>
-  <main>
-    <h2>Build progress, one step at a time.</h2>
-    <p class="subtitle">Your goals, learning, accomplishments, and ideas in one place.</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🎯</div><h3>Goal Tracker</h3><p>Set meaningful goals and record your progress.</p></div>
-      <div class="card"><div class="icon">📚</div><h3>Study Center</h3><p>Keep track of assignments and study tasks.</p></div>
-      <div class="card"><div class="icon">🏅</div><h3>Achievement Center</h3><p>Celebrate effort, growth, and accomplishments.</p></div>
-      <div class="card"><div class="icon">🌱</div><h3>Growth Challenges</h3><p>Try small challenges that build positive habits.</p></div>
-    </div>
-    <div class="notice"><strong>Start here:</strong> Add one goal, complete one task, and record a project or accomplishment. Your dashboard will update automatically.</div>
-  </main>
-</section>
-
-<section id="dashboard" class="page"><main>
-  <h1>Student Dashboard</h1><p class="subtitle">A snapshot of your progress. Your growth is more than a number.</p>
-  <div class="grid">
-    <div class="card"><h3>🎯 Goals</h3><div class="stat" id="goalCount">0</div><p>Goals created</p></div>
-    <div class="card"><h3>📚 Study tasks</h3><div class="stat" id="taskCount">0</div><p>Tasks completed</p></div>
-    <div class="card"><h3>🏅 Achievements</h3><div class="stat" id="awardCount">0</div><p>Accomplishments recorded</p></div>
-    <div class="card"><h3>🌟 Badges</h3><div class="stat" id="badgeCount">0</div><p>Milestones unlocked</p></div>
-  </div>
-  <div class="card" style="margin-top:17px"><h3>Study task progress</h3><div class="progress"><div id="taskProgress"></div></div><p id="taskProgressText">0 of 0 tasks completed</p></div>
-  <div class="card" style="margin-top:17px"><h3>Quick start</h3><div class="row"><button class="action" onclick="showPage('goals')">Add a goal</button><button class="action" onclick="showPage('study')">Add a study task</button><button class="action" onclick="showPage('portfolio')">Add a portfolio item</button></div></div>
-</main></section>
-
-<section id="goals" class="page"><main>
-  <h1>🎯 Goal Tracker</h1><p class="subtitle">Turn ambitions into clear next steps.</p>
-  <div class="card"><h3>Create a goal</h3><div class="row"><input id="goalInput" placeholder="What do you want to accomplish?" maxlength="120"><button class="action" onclick="addItem('goals','goalInput','goalList')">Add goal</button></div><div id="goalList"></div></div>
-</main></section>
-
-<section id="study" class="page"><main>
-  <h1>📚 Study Center</h1><p class="subtitle">Organize your learning tasks and celebrate completion.</p>
-  <div class="card"><h3>Homework and study checklist</h3><div class="row"><input id="taskInput" placeholder="Enter a study task" maxlength="120"><button class="action" onclick="addItem('tasks','taskInput','taskList')">Add task</button></div><div id="taskList"></div></div>
-</main></section>
-
-<section id="awards" class="page"><main>
-  <h1>🏅 Achievement Center</h1><p class="subtitle">Record awards, milestones, service, and moments of growth.</p>
-  <div class="card"><h3>Record an achievement</h3><div class="row"><input id="awardInput" placeholder="Achievement or award name" maxlength="120"><button class="action" onclick="addItem('awards','awardInput','awardList')">Record</button></div><div id="awardList"></div></div>
-  <h2 style="margin-top:25px">Your badge collection</h2><p class="subtitle">Badges unlock as you use ASCEND.</p><div class="badges" id="badgeGrid"></div>
-</main></section>
-
-<section id="challenges" class="page"><main>
-  <h1>🌱 ASCEND Challenges</h1><p class="subtitle">Small, realistic actions can build useful habits. Choose a challenge that works for you.</p>
-  <div class="grid">
-    <div class="card challenge"><span class="pill">7 days</span><h3>📅 Organized Week</h3><p>Spend a few minutes each day checking your planner and choosing a priority.</p><button class="action" onclick="startChallenge('organized')">Start challenge</button></div>
-    <div class="card challenge"><span class="pill">7 days</span><h3>✍️ Writing Practice</h3><p>Write a short reflection, paragraph, or creative idea each day.</p><button class="action" onclick="startChallenge('writing')">Start challenge</button></div>
-    <div class="card challenge"><span class="pill">7 days</span><h3>🗣️ Confident Communication</h3><p>Practice explaining one idea clearly each day, in a comfortable setting.</p><button class="action" onclick="startChallenge('speaking')">Start challenge</button></div>
-  </div>
-  <div class="card" style="margin-top:17px"><h3>Your active challenge</h3><div id="activeChallenge" class="empty">No active challenge yet. Pick one above to begin.</div></div>
-</main></section>
-
-<section id="portfolio" class="page"><main>
-  <h1>🗂️ Student Portfolio</h1><p class="subtitle">Keep a record of projects, creative work, leadership, and community contributions.</p>
-  <div class="card"><h3>Add a portfolio item</h3><input id="portfolioTitle" placeholder="Project or experience title" maxlength="120"><select id="portfolioType"><option>Creative project</option><option>Leadership</option><option>Community service</option><option>Academic project</option><option>Other</option></select><textarea id="portfolioDescription" placeholder="What did you do? What did you learn? (Do not include private information.)" maxlength="500"></textarea><button class="action" onclick="addPortfolio()">Add to portfolio</button><div id="portfolioList"></div></div>
-</main></section>
-
-<section id="planner" class="page"><main>
-  <h1>📅 Academic Planner</h1><p class="subtitle">Keep assignments, events, and deadlines organized.</p>
-  <div class="card"><h3>Add an assignment or event</h3><input id="planInput" placeholder="Assignment or event" maxlength="120"><label for="planDate">Date</label><input id="planDate" type="date"><button class="action" onclick="addPlan()">Add to planner</button><div id="planList"></div></div>
-</main></section>
-
-<footer><strong>ASCEND.</strong><p>Your potential has no ceiling.</p><p>Learn. Grow. Lead. Achieve.</p></footer>
-
+:root{color-scheme:dark;--card:#30314F;--line:#46476a;--mut:#b3aecd;--g:#39D879;--c:#35C5D9;--p:#9b7bea;--k:#e36bb0}
+*{box-sizing:border-box}body{margin:0;background:#101426;color:#fff;font:14px system-ui,sans-serif;padding-left:220px}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#191A32;padding:18px 12px;overflow:auto}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}nav .on{background:#30314F;color:#fff}
+main{padding:20px;max-width:1280px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 12px #0003;min-width:0}
+.grid{display:grid;gap:14px;margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}.wide{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.big{display:block;font-size:26px;font-weight:700}.mut{color:var(--mut)}h1,h2,h3{margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:130px}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--g) calc(var(--v)*1%),var(--line) 0)}.ring b{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:26px}
+.pic{width:96px;height:96px;border-radius:16px;background:#383958;display:grid;place-items:center;font-size:30px;object-fit:cover}
+.track{height:8px;background:var(--line);border-radius:9px;margin:7px 0}.track i{display:block;height:100%;border-radius:9px}
+.item{background:#383958;border-radius:10px;padding:11px;margin-top:8px}
+button.act{background:var(--g);color:#101426;border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}button.link{background:none;border:0;color:var(--c);cursor:pointer;padding:6px}
+input,select{background:#191A32;color:#fff;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;min-width:0}
+svg{width:100%}dialog{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:14px}
+@media(max-width:900px){body{padding:0}aside{position:static;width:auto}nav{display:flex;overflow-x:auto}nav button{flex:none;width:auto}.split{grid-template-columns:1fr}}
+</style></head><body>
+<aside><div id="me"></div><nav id="nav"></nav></aside><main id="app"></main>
 <script>
-const KEYS=['goals','tasks','awards','plans','portfolio'];
-const getData=key=>{try{return JSON.parse(localStorage.getItem('ascend_'+key)||'[]')}catch(e){return[]}};
-const saveData=(key,data)=>localStorage.setItem('ascend_'+key,JSON.stringify(data));
-function showPage(id,button){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));if(button)button.classList.add('selected');renderAll();window.scrollTo(0,0)}
-function addItem(key,inputId,listId){const input=document.getElementById(inputId),value=input.value.trim();if(!value)return;const data=getData(key);data.push({text:value,done:false,created:Date.now()});saveData(key,data);input.value='';renderAll()}
-function removeItem(key,index){const data=getData(key);data.splice(index,1);saveData(key,data);renderAll()}
-function toggleItem(key,index){const data=getData(key);data[index].done=!data[index].done;saveData(key,data);renderAll()}
-function renderList(key,id){const list=document.getElementById(id);if(!list)return;list.innerHTML='';const data=getData(key);if(!data.length){list.innerHTML='<p class="empty">Nothing here yet. Add your first item above.</p>';return}data.forEach((item,index)=>{const row=document.createElement('div');row.className='item';if(key==='tasks'||key==='goals'){const check=document.createElement('input');check.type='checkbox';check.checked=!!item.done;check.setAttribute('aria-label','Mark '+item.text+' complete');check.onchange=()=>toggleItem(key,index);row.appendChild(check)}const label=document.createElement('span');label.textContent=item.text;if(item.done)label.style.textDecoration='line-through';const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>removeItem(key,index);row.append(label,del);list.appendChild(row)})}
-function addPlan(){const input=document.getElementById('planInput'),date=document.getElementById('planDate');if(!input.value.trim())return;const plans=getData('plans');plans.push({text:input.value.trim(),date:date.value});saveData('plans',plans);input.value='';date.value='';renderAll()}
-function renderPlans(){const list=document.getElementById('planList');if(!list)return;list.innerHTML='';const plans=getData('plans');if(!plans.length){list.innerHTML='<p class="empty">No planner items yet.</p>';return}plans.sort((a,b)=>(a.date||'').localeCompare(b.date||''));plans.forEach((p,i)=>{const row=document.createElement('div');row.className='item';const label=document.createElement('span');label.textContent=p.text+(p.date?' • '+p.date:'');const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>{const all=getData('plans');all.splice(i,1);saveData('plans',all);renderAll()};row.append(label,del);list.appendChild(row)})}
-const badgeDefs=[
- ['🎯','Goal Setter','Create your first goal',()=>getData('goals').length>=1],
- ['📚','Learning in Motion','Complete your first study task',()=>getData('tasks').some(x=>x.done)],
- ['🏅','Milestone Keeper','Record your first achievement',()=>getData('awards').length>=1],
- ['🌟','Five Goals Strong','Create five goals',()=>getData('goals').length>=5],
- ['✍️','Portfolio Builder','Add your first portfolio item',()=>getData('portfolio').length>=1],
- ['🔥','Task Momentum','Complete five study tasks',()=>getData('tasks').filter(x=>x.done).length>=5]
-];
-function renderBadges(){const grid=document.getElementById('badgeGrid');if(!grid)return;grid.innerHTML='';let earned=0;badgeDefs.forEach(([emoji,name,desc,test])=>{const unlocked=test();if(unlocked)earned++;const card=document.createElement('div');card.className='badge-card'+(unlocked?'':' locked');const medal=document.createElement('div');medal.className='medal';medal.textContent=unlocked?emoji:'🔒';const title=document.createElement('strong');title.textContent=name;const detail=document.createElement('div');detail.className='small';detail.textContent=unlocked?'Unlocked!':desc;card.append(medal,title,detail);grid.appendChild(card)});document.getElementById('badgeCount').textContent=earned}
-const challengeNames={organized:'Organized Week',writing:'Writing Practice',speaking:'Confident Communication'};
-function startChallenge(id){localStorage.setItem('ascend_challenge',JSON.stringify({id,days:[],started:new Date().toISOString().slice(0,10)}));renderChallenge()}
-function renderChallenge(){const box=document.getElementById('activeChallenge');if(!box)return;let c;try{c=JSON.parse(localStorage.getItem('ascend_challenge')||'null')}catch(e){}if(!c){box.textContent='No active challenge yet. Pick one above to begin.';return}box.innerHTML='';const title=document.createElement('h3');title.textContent=challengeNames[c.id]||'Your challenge';const desc=document.createElement('p');desc.textContent='Mark one day complete when you have practiced. You can complete the days at your own pace.';const progress=document.createElement('div');progress.className='progress';const bar=document.createElement('div');bar.style.width=(c.days.length/7*100)+'%';progress.appendChild(bar);const count=document.createElement('p');count.textContent=c.days.length+' of 7 days completed';const controls=document.createElement('div');controls.className='row';for(let i=1;i<=7;i++){const b=document.createElement('button');b.className='action';b.textContent=(c.days.includes(i)?'✓ ':'Day ')+i;b.disabled=c.days.includes(i);b.onclick=()=>{c.days.push(i);localStorage.setItem('ascend_challenge',JSON.stringify(c));renderChallenge()};controls.appendChild(b)}box.append(title,desc,progress,count,controls);if(c.days.length===7){const done=document.createElement('p');done.className='pill';done.textContent='Challenge completed. Well done!';box.appendChild(done)}}
-function addPortfolio(){const title=document.getElementById('portfolioTitle'),type=document.getElementById('portfolioType'),desc=document.getElementById('portfolioDescription');if(!title.value.trim())return;const data=getData('portfolio');data.push({title:title.value.trim(),type:type.value,description:desc.value.trim()});saveData('portfolio',data);title.value='';desc.value='';renderPortfolio();renderBadges()}
-function renderPortfolio(){const list=document.getElementById('portfolioList');if(!list)return;list.innerHTML='';const data=getData('portfolio');if(!data.length){list.innerHTML='<p class="empty">Your portfolio is ready for its first project.</p>';return}data.forEach((p,i)=>{const card=document.createElement('div');card.className='item';const content=document.createElement('span');const strong=document.createElement('strong');strong.textContent=p.title;const meta=document.createElement('div');meta.className='small';meta.textContent=p.type+(p.description?' • '+p.description:'');content.append(strong,meta);const del=document.createElement('button');del.className='delete';del.textContent='Delete';del.onclick=()=>{const all=getData('portfolio');all.splice(i,1);saveData('portfolio',all);renderPortfolio();renderBadges()};card.append(content,del);list.appendChild(card)})}
-function renderAll(){KEYS.forEach(k=>{if(k==='plans')renderPlans()});renderList('goals','goalList');renderList('tasks','taskList');renderList('awards','awardList');renderPortfolio();renderBadges();renderChallenge();const goals=getData('goals'),tasks=getData('tasks'),awards=getData('awards'),completed=tasks.filter(x=>x.done).length;document.getElementById('goalCount').textContent=goals.length;document.getElementById('taskCount').textContent=completed;document.getElementById('awardCount').textContent=awards.length;document.getElementById('taskProgress').style.width=(tasks.length?completed/tasks.length*100:0)+'%';document.getElementById('taskProgressText').textContent=completed+' of '+tasks.length+' tasks completed'}
-renderAll();
-</script>
-</body>
-</html>
-
-
+const PAGES=['Dashboard','Academic Profile','My Grades','Academic Analytics','Goals','Assignments','Study Planner','Calendar','Portfolio','Achievements','Reports','Settings'];
+const ICONS='▦ ◉ ✎ ◔ ◎ ☑ ◷ ▤ ❐ ☆ ≡ ⚙'.split(' '),COL=['#39D879','#35C5D9','#9b7bea','#e36bb0'];
+let page=0,subject='';
+const load=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('ascend_'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('ascend_'+k,JSON.stringify(v))}catch(e){}};
+function el(t,p={},...c){const e=Object.assign(document.createElement(t),p);e.append(...c);return e}
+const card=(title,...c)=>el('div',{className:'card'},el('h3',{textContent:title}),...c);
+const text=(t,c='')=>el('div',{textContent:t,className:c});
+const btn=(t,f,c='act')=>el('button',{textContent:t,onclick:f,className:c});
+const go=n=>{page=n;draw();scrollTo(0,0)};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const show=(v,s='%')=>v===null?'—':Math.round(v)+s;
+const log=m=>save('log',[...load('log'),{text:m,day:new Date().toDateString()}].slice(-80));
+function bar(v,i=0){const f=el('i');f.style.cssText='width:'+Math.min(100,v)+'%;background:'+COL[i%4];return el('div',{className:'track'},f)}
+function form(fields,onAdd){const inputs=fields.map(([label,type,opts])=>{const n=type==='select'?el('select',{},...opts.map(o=>el('option',{textContent:o}))):el('input',{type,placeholder:label,maxLength:100});n.ariaLabel=n.title=label;return n});
+  return el('div',{className:'row'},...inputs,btn('Add',()=>{const v=inputs.map(i=>i.value.trim());if(v[0]){onAdd(v);draw()}}))}
+function remove(k,i){const d=el('dialog');d.append(text('Delete this entry?'),el('div',{className:'row'},btn('Delete',()=>{const a=load(k);a.splice(i,1);save(k,a);d.remove();draw()}),btn('Cancel',()=>d.remove(),'link')));document.body.append(d);d.showModal()}
+function push(k,o,msg){save(k,[...load(k),o]);log(msg)}
+function stats(){
+  const g=load('goals'),t=load('tasks'),gr=load('grades').slice().sort((a,b)=>a.date.localeCompare(b.date)),s=load('sessions');
+  const subs=[...new Set(gr.map(x=>x.subject))],of=n=>gr.filter(x=>x.subject===n).map(x=>x.score);
+  const point=v=>v>=90?4:v>=80?3:v>=70?2:v>=60?1:0;
+  const gpa=list=>avg([...new Set(list.map(x=>x.subject))].map(n=>point(avg(list.filter(x=>x.subject===n).map(x=>x.score)))));
+  const active=new Set(load('log').map(a=>a.day));let days=0;for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);if(active.has(d.toDateString()))days++}
+  const moves=subs.map(of).filter(a=>a.length>1).map(a=>a.at(-1)-a[0]);
+  return{g,t,gr,s,subs,of,gpa,overall:gpa(gr),done:g.filter(x=>x.done).length,tdone:t.filter(x=>x.done).length,
+    goalPct:g.length?g.filter(x=>x.done).length/g.length*100:null,consistency:active.size?days/14*100:null,change:avg(moves)}
+}
+const fixed=v=>v===null?'—':v.toFixed(2);
+function svg(inner,label){const d=el('div');d.innerHTML='<svg viewBox="0 0 320 190" role="img" fill="#b3aecd" font-size="10" text-anchor="middle" aria-label="'+label+'">'+inner+'</svg>';return d}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function line(title,points,max){if(!points.length)return card(title,text('No data yet.','mut'));
+  const xy=points.map((p,i)=>[points.length>1?35+i*265/(points.length-1):167,155-p[1]/max*135]);
+  return card(title,svg([0,.5,1].map(f=>'<path d="M30 '+(155-f*135)+'H305" stroke="#46476a"/><text x="14" y="'+(158-f*135)+'">'+max*f+'</text>').join('')+'<polyline fill="none" stroke="#39D879" stroke-width="3" points="'+xy.join(' ')+'"/>'+points.map((p,i)=>'<circle cx="'+xy[i][0]+'" cy="'+xy[i][1]+'" r="5" fill="#39D879"><title>'+esc(p[0])+': '+Math.round(p[1]*100)/100+'</title></circle>'+(points.length<8||i%Math.ceil(points.length/6)===0?'<text x="'+xy[i][0]+'" y="175">'+esc(p[0])+'</text>':'')).join(''),title))}
+function radar(S){const n=S.subs.slice(0,8);if(n.length<3)return card('Subject comparison',text('Add grades in at least 3 subjects.','mut'));
+  const targets=load('targets',{}),at=(i,v)=>{const a=i*2*Math.PI/n.length;return[160+Math.sin(a)*v*.65,95-Math.cos(a)*v*.65]},shape=f=>n.map((s,i)=>at(i,f(s))).join(' ');
+  return card('Subject comparison',svg('<polygon fill="none" stroke="#46476a" points="'+shape(()=>100)+'"/><polygon fill="none" stroke="#e36bb0" points="'+shape(s=>targets[s]||0)+'"/><polygon fill="#35C5D977" stroke="#35C5D9" points="'+shape(s=>avg(S.of(s)))+'"/>'+n.map((s,i)=>{const[x,y]=at(i,128);return'<text x="'+x+'" y="'+y+'">'+esc(s.slice(0,12))+' '+show(avg(S.of(s)))+'</text>'}).join(''),'Average by subject'),text('Blue: your average. Pink: your target.','mut'))}
+function charts(S){if(!S.subs.includes(subject))subject=S.subs[0]||'';
+  const pick=el('select',{ariaLabel:'Subject'},...S.subs.map(s=>el('option',{textContent:s,selected:s===subject})));pick.onchange=()=>{subject=pick.value;draw()};
+  const perf=line('Grade history',S.gr.filter(x=>x.subject===subject).map(x=>[x.date.slice(5),x.score]),100);if(S.subs.length)perf.append(pick);
+  const terms=['Q1','Q2','Q3','Q4'].map(q=>[q,S.gpa(S.gr.filter(x=>x.term===q))]).filter(x=>x[1]!==null);
+  const weeks=[3,2,1,0].map(w=>{const inWeek=d=>{const a=(new Date(today())-new Date(d))/864e5;return a>=w*7&&a<(w+1)*7};return[w?w+'w ago':'This week',S.t.filter(x=>x.doneAt&&inWeek(x.doneAt)).length+S.s.filter(x=>inWeek(x.date)).length]});
+  return el('div',{className:'grid wide'},line('Consistency: assignments and sessions',weeks,Math.max(4,...weeks.map(w=>w[1]))))}
+function kpis(S,limit){const targets={},week=S.t.filter(x=>x.doneAt&&(new Date(today())-new Date(x.doneAt))/864e5<7).length;
+  const rows=Object.entries(targets).map(([s,v])=>({name:s+' target',now:avg(S.of(s)),target:v,unit:'%'}));
+  S.g.forEach(x=>rows.push({name:x.text,now:x.done?100:x.steps?.length?x.steps.filter(y=>y.done).length/x.steps.length*100:0,target:100,unit:'%',due:x.date}));
+  if(load('weekly',0))rows.push({name:'Assignments this week',now:week,target:load('weekly',0),unit:''});
+  const c=card('Academic goals and performance',...rows.slice(0,limit).map((r,i)=>el('div',{className:'item'},el('div',{className:'row'},el('b',{textContent:r.name,className:'grow'}),text(show(Math.min(100,(r.now||0)/r.target*100))+' complete')),bar((r.now||0)/r.target*100,i),text('Now '+show(r.now,r.unit)+' · Target '+r.target+r.unit+(r.due?' · Due '+r.due:''),'mut'))));
+  if(!rows.length)c.append(text('Add a goal to start.','mut'));
+  c.append(btn(limit<99?'View all':'Manage goals',()=>go(4),'link'));return c}
+function entries(k,label){const a=load(k);return[...a.map((x,i)=>{const done=k==='goals'||k==='tasks';const row=el('div',{className:'row'});
+  if(done){const c=el('input',{type:'checkbox',checked:!!x.done,ariaLabel:'Complete '+x.text});c.onchange=()=>{x.done=c.checked;x.doneAt=c.checked?today():null;save(k,a);if(c.checked)log('Completed: '+x.text);draw()};row.append(c)}
+  row.append(text(label(x),'grow'),btn('Delete',()=>remove(k,i),'link'));const box=el('div',{className:'item'},row);
+  if(k==='goals'){(x.steps||[]).forEach(s=>{const c=el('input',{type:'checkbox',checked:s.done});c.onchange=()=>{s.done=c.checked;save(k,a);if(s.done)log('Step done: '+s.text);draw()};box.append(el('label',{className:'row'},c,s.text))});
+    box.append(form([['Next step','text']],([v])=>{(x.steps=x.steps||[]).push({text:v,done:false});save(k,a)}))}
+  return box}),...(a.length?[]:[text('Nothing here yet.','mut')])]}
+const activity=()=>card('Recent activity',...load('log').slice(-7).reverse().map(a=>el('div',{className:'item'},text(a.text),text(a.day,'mut'))),...(load('log').length?[]:[text('Your activity appears here.','mut')]));
+function photo(){const src=load('photo',null),name=load('name','Student');return src?el('img',{src,className:'pic',alt:'Profile photo'}):el('div',{className:'pic',textContent:name.split(' ').map(w=>w[0]).join('').slice(0,2)})}
+const tile=(label,value,i,note='',to)=>{const c=el('div',{className:'card'},text(label,'mut'),text(value,'big'),text(note,'mut'));if(to){c.onclick=()=>go(to);c.style.cursor='pointer';c.tabIndex=0;c.onkeydown=e=>{if(e.key==='Enter')go(to)}}c.style.borderTop='3px solid '+COL[i%4];return c};
+const info=()=>load('info',{});
+function profile(S){const ring=el('div',{className:'ring'},el('b',{textContent:show(S.goalPct)}));ring.style.setProperty('--v',S.goalPct||0);
+  return el('div',{className:'card row',style:'margin-bottom:14px;gap:24px'},ring,el('div',{className:'grow'},el('h2',{textContent:load('name','Student')}),text([info().level,info().year,info().interests].filter(Boolean).join(' · ')||'Add your details in Settings.','mut'),
+    el('div',{className:'row',style:'gap:28px;margin:12px 0'},...[['Consistency (14 days)',show(S.consistency)],['Goal completion',show(S.goalPct)],['Study sessions',String(S.s.length)]].map(([l,v])=>el('div',{},text(l,'mut'),text(v,'big')))),btn('View academic profile',()=>go(1))),photo())}
+function draw(){const S=stats(),app=document.getElementById('app'),xp=S.done*50+S.tdone*20+S.s.length*15,lv=1+Math.floor(xp/100);
+  document.getElementById('me').replaceChildren(el('h2',{textContent:'ASCEND'}),text(load('name','Student'),'mut'));
+  document.getElementById('nav').replaceChildren(...PAGES.map((p,i)=>btn(ICONS[i]+'  '+p,()=>go(i),i===page?'on':'')).filter((b,i)=>[0,4,5,6,8,11].includes(i)));
+  app.replaceChildren(el('h1',{textContent:PAGES[page]}));const add=(...n)=>app.append(...n),grid=(...n)=>el('div',{className:'grid'},...n);
+  const quick=()=>grid(tile('Active goals',S.g.length-S.done,0,'Open goals',4),tile('Completed assignments',S.tdone,1,'Open list',5),tile('Study sessions',S.s.length,2,'Open planner',6),tile('Achievements',load('awards').length,3,'Open list',9));
+  if(page===0)add(grid(tile('Active goals',S.g.length-S.done,0,'Open goals',4),tile('Completed assignments',S.tdone,1,'Open list',5),tile('Study sessions',S.s.length,2,'Open planner',6)),kpis(S,3));
+  if(page===1)add(profile(S),quick());
+  if(page===2){const targets=load('targets',{});add(card('Add a grade',form([['Subject','text'],['Score %','number'],['Date','date'],['Grading period','select',['Q1','Q2','Q3','Q4']]],([subject,score,date,term])=>{if(score!=='')push('grades',{subject,score:+score,date:date||today(),term},'Grade added: '+subject)})),
+    card('Set a subject target',form([['Subject (same spelling)','text'],['Target %','number']],([s,v])=>{if(+v>0)save('targets',{...targets,[s]:+v})})),card('Grades',...entries('grades',x=>x.subject+': '+x.score+'% · '+x.term+' · '+x.date)))}
+  if(page===3)add(charts(S));
+  if(page===4)add(card('New goal',form([['Goal','text'],['Deadline','date']],([t,date])=>push('goals',{text:t,date},'New goal: '+t))),card('Your goals',...entries('goals',x=>x.text+(x.date?' · due '+x.date:''))),kpis(S,99));
+  if(page===5)add(card('New assignment',form([['Assignment','text'],['Due date','date']],([t,date])=>push('tasks',{text:t,date},'Assignment added: '+t))),card('Assignments',...entries('tasks',x=>x.text+(x.date?' · due '+x.date:''))));
+  if(page===6)add(card('Log a study session',form([['What did you study?','text'],['Minutes','number']],([t,m])=>{if(+m>0)push('sessions',{text:t,minutes:+m,date:today()},'Studied: '+t)}),text('Tip: close your notes and quiz yourself, then spread reviews over several days.','mut')),card('Sessions',...entries('sessions',x=>x.date+' · '+x.text+' · '+x.minutes+' min')));
+  if(page===7){const due=[...load('plans'),...S.g,...S.t].filter(x=>x.date&&!x.done).sort((a,b)=>a.date.localeCompare(b.date));add(card('Add an event',form([['Event','text'],['Date','date']],([t,date])=>push('plans',{text:t,date},'Event added: '+t))),card('Upcoming and overdue',...due.map(x=>el('div',{className:'item',textContent:x.date+(x.date<today()?' (past)':'')+' · '+x.text}))),card('Your events',...entries('plans',x=>(x.date||'No date')+' · '+x.text)))}
+  if(page===8)add(card('Add to portfolio',form([['Project or experience','text'],['What you learned','text']],([title,description])=>push('portfolio',{title,description},'Portfolio: '+title))),card('Portfolio',...entries('portfolio',x=>x.title+(x.description?' · '+x.description:''))));
+  if(page===9)add(card('Record an achievement',form([['Achievement','text']],([t])=>push('awards',{text:t},'Milestone: '+t))),card('Achievements',...entries('awards',x=>x.text)));
+  if(page===10)add(card('Summary as of '+today(),...['Goals completed: '+S.done+' of '+S.g.length,'Assignments completed: '+S.tdone+' of '+S.t.length,'Study minutes logged: '+S.s.reduce((n,x)=>n+x.minutes,0)].map(t=>el('div',{className:'item',textContent:t}))));
+  if(page===11){const i=info(),fields=[['Name',load('name','')],['Grade level',i.level],['School year',i.year],['Academic interests',i.interests],['Weekly assignment target',load('weekly','')]].map(([l,v])=>el('input',{value:v||'',placeholder:l,ariaLabel:l,title:l}));
+    const file=el('input',{type:'file',accept:'image/*',ariaLabel:'Profile photo'});file.onchange=()=>{const im=new Image();im.onload=()=>{const c=el('canvas',{width:200,height:200}),s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);save('photo',c.toDataURL('image/jpeg',.8));draw()};im.src=URL.createObjectURL(file.files[0])};
+    add(card('Your details',el('div',{className:'row'},...fields,btn('Save',()=>{const[n,level,year,interests,w]=fields.map(f=>f.value.trim());save('name',n||'Student');save('info',{level,year,interests});save('weekly',+w||0);draw()}))),card('Profile photo',file))}
+}
+let left=25*60,len=25,timer=null,filter='All',query='';
+const clock=()=>Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+function halt(){clearInterval(timer);timer=null}
+function focusCard(){const topic=el('input',{id:'topic',placeholder:'What are you studying?',value:load('topic',''),ariaLabel:'Study topic',className:'grow'});topic.oninput=()=>save('topic',topic.value);
+  const pick=el('select',{ariaLabel:'Length'},...[10,15,25,45].map(m=>el('option',{value:m,textContent:m+' min',selected:m===len})));pick.onchange=()=>{halt();len=+pick.value;left=len*60;draw()};
+  const start=()=>{if(timer){halt();return draw()}const end=Date.now()+left*1000;timer=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));const n=document.getElementById('clock');if(n)n.textContent=clock();if(!left){halt();left=len*60;const t=load('topic','')||'Focus session';push('sessions',{text:t,minutes:len,date:today()},'Studied: '+t);draw()}},500);draw()};
+  return card('Focus timer',el('div',{id:'clock',className:'big',textContent:clock()}),el('div',{className:'row'},topic,pick,btn(timer?'Pause':'Start',start),btn('Reset',()=>{halt();left=len*60;draw()},'link')),text('A finished timer is logged as a study session.','mut'))}
+function nextCard(){const rows=['tasks','goals'].flatMap(k=>load(k).map((x,i)=>({k,i,x}))).filter(r=>!r.x.done).sort((a,b)=>(a.x.date||'9999').localeCompare(b.x.date||'9999')).slice(0,5);
+  return card('Do next',...rows.map(({k,i,x})=>{const c=el('input',{type:'checkbox'});c.onchange=()=>{const a=load(k);a[i].done=true;a[i].doneAt=today();save(k,a);log('Completed: '+x.text);draw()};return el('label',{className:'item row'},c,el('span',{className:'grow',textContent:x.text}),text(x.date?(x.date<today()?'Overdue ':'Due ')+x.date:'No date','mut'))}),...(rows.length?[]:[text('Nothing waiting. Add an assignment or goal.','mut')]))}
+function rename(k,i){const a=load(k),key=a[i].title!==undefined?'title':'text',input=el('input',{value:a[i][key],ariaLabel:'Name'}),date=el('input',{type:'date',value:a[i].date||'',ariaLabel:'Date'}),d=el('dialog');
+  d.append(text('Edit entry'),el('div',{className:'row'},input,date,btn('Save',()=>{if(input.value.trim())a[i][key]=input.value.trim();if(date.value)a[i].date=date.value;save(k,a);d.remove();draw()}),btn('Cancel',()=>d.remove(),'link')));document.body.append(d);d.showModal()}
+const baseEntries=entries;entries=(k,label)=>{const nodes=baseEntries(k,label);load(k).forEach((x,i)=>nodes[i].firstChild.append(btn('Edit',()=>rename(k,i),'link')));
+  return nodes.filter((n,i)=>{const x=load(k)[i];return !x||((filter==='All'||!!x.done===(filter==='Done'))||!['goals','tasks'].includes(k))})};
+const baseDraw=draw;let shown=page;draw=()=>{if(shown!==page){filter='All';query='';shown=page}baseDraw();const app=document.getElementById('app'),h=app.firstChild;
+  if(page===0)h.after(el('div',{className:'grid wide'},nextCard(),focusCard()));
+  if(page===6)h.after(el('div',{className:'grid'},focusCard()));
+  if([4,5,6,8,9].includes(page)){const apply=()=>app.querySelectorAll('.card > .item').forEach(n=>n.hidden=!n.textContent.toLowerCase().includes(query.toLowerCase()));
+    const search=el('input',{type:'search',placeholder:'Search this page',ariaLabel:'Search',value:query,className:'grow'});search.oninput=()=>{query=search.value;apply()};
+    const tabs=page===4||page===5?['All','To do','Done'].map(f=>btn(f,()=>{filter=f;draw()},f===filter?'act':'link')):[];
+    h.after(el('div',{className:'row',style:'margin-bottom:12px'},search,...tabs));apply()}};
+draw();
+</script></body></html>

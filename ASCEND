@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ASCEND | Academic Performance</title>
+<style>
+:root{color-scheme:dark;--card:#30314F;--line:#46476a;--mut:#b3aecd;--g:#39D879;--c:#35C5D9;--p:#9b7bea;--k:#e36bb0}
+*{box-sizing:border-box}body{margin:0;background:#101426;color:#fff;font:14px system-ui,sans-serif;padding-left:220px}
+aside{position:fixed;inset:0 auto 0 0;width:220px;background:#191A32;padding:18px 12px;overflow:auto}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:9px 12px;border-radius:8px;cursor:pointer;font:inherit}nav .on{background:#30314F;color:#fff}
+main{padding:20px;max-width:1280px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 4px 12px #0003;min-width:0}
+.grid{display:grid;gap:14px;margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}.wide{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.big{display:block;font-size:26px;font-weight:700}.mut{color:var(--mut)}h1,h2,h3{margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:130px}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--g) calc(var(--v)*1%),var(--line) 0)}.ring b{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:26px}
+.pic{width:96px;height:96px;border-radius:16px;background:#383958;display:grid;place-items:center;font-size:30px;object-fit:cover}
+.track{height:8px;background:var(--line);border-radius:9px;margin:7px 0}.track i{display:block;height:100%;border-radius:9px}
+.item{background:#383958;border-radius:10px;padding:11px;margin-top:8px}
+button.act{background:var(--g);color:#101426;border:0;border-radius:8px;padding:9px 13px;font-weight:700;cursor:pointer}button.link{background:none;border:0;color:var(--c);cursor:pointer;padding:6px}
+input,select{background:#191A32;color:#fff;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;min-width:0}
+svg{width:100%}dialog{background:var(--card);color:#fff;border:1px solid var(--line);border-radius:14px}
+@media(max-width:900px){body{padding:0}aside{position:static;width:auto}nav{display:flex;overflow-x:auto}nav button{flex:none;width:auto}.split{grid-template-columns:1fr}}
+</style></head><body>
+<aside><div id="me"></div><nav id="nav"></nav></aside><main id="app"></main>
+<script>
+const PAGES=['Dashboard','Academic Profile','My Grades','Academic Analytics','Goals','Assignments','Study Planner','Calendar','Portfolio','Achievements','Reports','Settings'];
+const ICONS='▦ ◉ ✎ ◔ ◎ ☑ ◷ ▤ ❐ ☆ ≡ ⚙'.split(' '),COL=['#39D879','#35C5D9','#9b7bea','#e36bb0'];
+let page=0,subject='';
+const load=(k,d=[])=>{try{return JSON.parse(localStorage.getItem('ascend_'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('ascend_'+k,JSON.stringify(v))}catch(e){}};
+function el(t,p={},...c){const e=Object.assign(document.createElement(t),p);e.append(...c);return e}
+const card=(title,...c)=>el('div',{className:'card'},el('h3',{textContent:title}),...c);
+const text=(t,c='')=>el('div',{textContent:t,className:c});
+const btn=(t,f,c='act')=>el('button',{textContent:t,onclick:f,className:c});
+const go=n=>{page=n;draw();scrollTo(0,0)};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const show=(v,s='%')=>v===null?'—':Math.round(v)+s;
+const log=m=>save('log',[...load('log'),{text:m,day:new Date().toDateString()}].slice(-80));
+function bar(v,i=0){const f=el('i');f.style.cssText='width:'+Math.min(100,v)+'%;background:'+COL[i%4];return el('div',{className:'track'},f)}
+function form(fields,onAdd){const inputs=fields.map(([label,type,opts])=>{const n=type==='select'?el('select',{},...opts.map(o=>el('option',{textContent:o}))):el('input',{type,placeholder:label,maxLength:100});n.ariaLabel=n.title=label;return n});
+  return el('div',{className:'row'},...inputs,btn('Add',()=>{const v=inputs.map(i=>i.value.trim());if(v[0]){onAdd(v);draw()}}))}
+function remove(k,i){const d=el('dialog');d.append(text('Delete this entry?'),el('div',{className:'row'},btn('Delete',()=>{const a=load(k);a.splice(i,1);save(k,a);d.remove();draw()}),btn('Cancel',()=>d.remove(),'link')));document.body.append(d);d.showModal()}
+function push(k,o,msg){save(k,[...load(k),o]);log(msg)}
+function stats(){
+  const g=load('goals'),t=load('tasks'),gr=load('grades').slice().sort((a,b)=>a.date.localeCompare(b.date)),s=load('sessions');
+  const subs=[...new Set(gr.map(x=>x.subject))],of=n=>gr.filter(x=>x.subject===n).map(x=>x.score);
+  const point=v=>v>=90?4:v>=80?3:v>=70?2:v>=60?1:0;
+  const gpa=list=>avg([...new Set(list.map(x=>x.subject))].map(n=>point(avg(list.filter(x=>x.subject===n).map(x=>x.score)))));
+  const active=new Set(load('log').map(a=>a.day));let days=0;for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);if(active.has(d.toDateString()))days++}
+  const moves=subs.map(of).filter(a=>a.length>1).map(a=>a.at(-1)-a[0]);
+  return{g,t,gr,s,subs,of,gpa,overall:gpa(gr),done:g.filter(x=>x.done).length,tdone:t.filter(x=>x.done).length,
+    goalPct:g.length?g.filter(x=>x.done).length/g.length*100:null,consistency:active.size?days/14*100:null,change:avg(moves)}
+}
+const fixed=v=>v===null?'—':v.toFixed(2);
+function svg(inner,label){const d=el('div');d.innerHTML='<svg viewBox="0 0 320 190" role="img" fill="#b3aecd" font-size="10" text-anchor="middle" aria-label="'+label+'">'+inner+'</svg>';return d}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function line(title,points,max){if(!points.length)return card(title,text('No data yet.','mut'));
+  const xy=points.map((p,i)=>[points.length>1?35+i*265/(points.length-1):167,155-p[1]/max*135]);
+  return card(title,svg([0,.5,1].map(f=>'<path d="M30 '+(155-f*135)+'H305" stroke="#46476a"/><text x="14" y="'+(158-f*135)+'">'+max*f+'</text>').join('')+'<polyline fill="none" stroke="#39D879" stroke-width="3" points="'+xy.join(' ')+'"/>'+points.map((p,i)=>'<circle cx="'+xy[i][0]+'" cy="'+xy[i][1]+'" r="5" fill="#39D879"><title>'+esc(p[0])+': '+Math.round(p[1]*100)/100+'</title></circle>'+(points.length<8||i%Math.ceil(points.length/6)===0?'<text x="'+xy[i][0]+'" y="175">'+esc(p[0])+'</text>':'')).join(''),title))}
+function radar(S){const n=S.subs.slice(0,8);if(n.length<3)return card('Subject comparison',text('Add grades in at least 3 subjects.','mut'));
+  const targets=load('targets',{}),at=(i,v)=>{const a=i*2*Math.PI/n.length;return[160+Math.sin(a)*v*.65,95-Math.cos(a)*v*.65]},shape=f=>n.map((s,i)=>at(i,f(s))).join(' ');
+  return card('Subject comparison',svg('<polygon fill="none" stroke="#46476a" points="'+shape(()=>100)+'"/><polygon fill="none" stroke="#e36bb0" points="'+shape(s=>targets[s]||0)+'"/><polygon fill="#35C5D977" stroke="#35C5D9" points="'+shape(s=>avg(S.of(s)))+'"/>'+n.map((s,i)=>{const[x,y]=at(i,128);return'<text x="'+x+'" y="'+y+'">'+esc(s.slice(0,12))+' '+show(avg(S.of(s)))+'</text>'}).join(''),'Average by subject'),text('Blue: your average. Pink: your target.','mut'))}
+function charts(S){if(!S.subs.includes(subject))subject=S.subs[0]||'';
+  const pick=el('select',{ariaLabel:'Subject'},...S.subs.map(s=>el('option',{textContent:s,selected:s===subject})));pick.onchange=()=>{subject=pick.value;draw()};
+  const perf=line('Grade history',S.gr.filter(x=>x.subject===subject).map(x=>[x.date.slice(5),x.score]),100);if(S.subs.length)perf.append(pick);
+  const terms=['Q1','Q2','Q3','Q4'].map(q=>[q,S.gpa(S.gr.filter(x=>x.term===q))]).filter(x=>x[1]!==null);
+  const weeks=[3,2,1,0].map(w=>{const inWeek=d=>{const a=(new Date(today())-new Date(d))/864e5;return a>=w*7&&a<(w+1)*7};return[w?w+'w ago':'This week',S.t.filter(x=>x.doneAt&&inWeek(x.doneAt)).length+S.s.filter(x=>inWeek(x.date)).length]});
+  return el('div',{className:'grid wide'},line('Consistency: assignments and sessions',weeks,Math.max(4,...weeks.map(w=>w[1]))))}
+function kpis(S,limit){const targets={},week=S.t.filter(x=>x.doneAt&&(new Date(today())-new Date(x.doneAt))/864e5<7).length;
+  const rows=Object.entries(targets).map(([s,v])=>({name:s+' target',now:avg(S.of(s)),target:v,unit:'%'}));
+  S.g.forEach(x=>rows.push({name:x.text,now:x.done?100:x.steps?.length?x.steps.filter(y=>y.done).length/x.steps.length*100:0,target:100,unit:'%',due:x.date}));
+  if(load('weekly',0))rows.push({name:'Assignments this week',now:week,target:load('weekly',0),unit:''});
+  const c=card('Academic goals and performance',...rows.slice(0,limit).map((r,i)=>el('div',{className:'item'},el('div',{className:'row'},el('b',{textContent:r.name,className:'grow'}),text(show(Math.min(100,(r.now||0)/r.target*100))+' complete')),bar((r.now||0)/r.target*100,i),text('Now '+show(r.now,r.unit)+' · Target '+r.target+r.unit+(r.due?' · Due '+r.due:''),'mut'))));
+  if(!rows.length)c.append(text('Add a goal to start.','mut'));
+  c.append(btn(limit<99?'View all':'Manage goals',()=>go(4),'link'));return c}
+function entries(k,label){const a=load(k);return[...a.map((x,i)=>{const done=k==='goals'||k==='tasks';const row=el('div',{className:'row'});
+  if(done){const c=el('input',{type:'checkbox',checked:!!x.done,ariaLabel:'Complete '+x.text});c.onchange=()=>{x.done=c.checked;x.doneAt=c.checked?today():null;save(k,a);if(c.checked)log('Completed: '+x.text);draw()};row.append(c)}
+  row.append(text(label(x),'grow'),btn('Delete',()=>remove(k,i),'link'));const box=el('div',{className:'item'},row);
+  if(k==='goals'){(x.steps||[]).forEach(s=>{const c=el('input',{type:'checkbox',checked:s.done});c.onchange=()=>{s.done=c.checked;save(k,a);if(s.done)log('Step done: '+s.text);draw()};box.append(el('label',{className:'row'},c,s.text))});
+    box.append(form([['Next step','text']],([v])=>{(x.steps=x.steps||[]).push({text:v,done:false});save(k,a)}))}
+  return box}),...(a.length?[]:[text('Nothing here yet.','mut')])]}
+const activity=()=>card('Recent activity',...load('log').slice(-7).reverse().map(a=>el('div',{className:'item'},text(a.text),text(a.day,'mut'))),...(load('log').length?[]:[text('Your activity appears here.','mut')]));
+function photo(){const src=load('photo',null),name=load('name','Student');return src?el('img',{src,className:'pic',alt:'Profile photo'}):el('div',{className:'pic',textContent:name.split(' ').map(w=>w[0]).join('').slice(0,2)})}
+const tile=(label,value,i,note='',to)=>{const c=el('div',{className:'card'},text(label,'mut'),text(value,'big'),text(note,'mut'));if(to){c.onclick=()=>go(to);c.style.cursor='pointer';c.tabIndex=0;c.onkeydown=e=>{if(e.key==='Enter')go(to)}}c.style.borderTop='3px solid '+COL[i%4];return c};
+const info=()=>load('info',{});
+function profile(S){const ring=el('div',{className:'ring'},el('b',{textContent:show(S.goalPct)}));ring.style.setProperty('--v',S.goalPct||0);
+  return el('div',{className:'card row',style:'margin-bottom:14px;gap:24px'},ring,el('div',{className:'grow'},el('h2',{textContent:load('name','Student')}),text([info().level,info().year,info().interests].filter(Boolean).join(' · ')||'Add your details in Settings.','mut'),
+    el('div',{className:'row',style:'gap:28px;margin:12px 0'},...[['Consistency (14 days)',show(S.consistency)],['Goal completion',show(S.goalPct)],['Study sessions',String(S.s.length)]].map(([l,v])=>el('div',{},text(l,'mut'),text(v,'big')))),btn('View academic profile',()=>go(1))),photo())}
+function draw(){const S=stats(),app=document.getElementById('app'),xp=S.done*50+S.tdone*20+S.s.length*15,lv=1+Math.floor(xp/100);
+  document.getElementById('me').replaceChildren(el('h2',{textContent:'ASCEND'}),text(load('name','Student'),'mut'));
+  document.getElementById('nav').replaceChildren(...PAGES.map((p,i)=>btn(ICONS[i]+'  '+p,()=>go(i),i===page?'on':'')).filter((b,i)=>[0,4,5,6,8,11].includes(i)));
+  app.replaceChildren(el('h1',{textContent:PAGES[page]}));const add=(...n)=>app.append(...n),grid=(...n)=>el('div',{className:'grid'},...n);
+  const quick=()=>grid(tile('Active goals',S.g.length-S.done,0,'Open goals',4),tile('Completed assignments',S.tdone,1,'Open list',5),tile('Study sessions',S.s.length,2,'Open planner',6),tile('Achievements',load('awards').length,3,'Open list',9));
+  if(page===0)add(grid(tile('Active goals',S.g.length-S.done,0,'Open goals',4),tile('Completed assignments',S.tdone,1,'Open list',5),tile('Study sessions',S.s.length,2,'Open planner',6)),kpis(S,3));
+  if(page===1)add(profile(S),quick());
+  if(page===2){const targets=load('targets',{});add(card('Add a grade',form([['Subject','text'],['Score %','number'],['Date','date'],['Grading period','select',['Q1','Q2','Q3','Q4']]],([subject,score,date,term])=>{if(score!=='')push('grades',{subject,score:+score,date:date||today(),term},'Grade added: '+subject)})),
+    card('Set a subject target',form([['Subject (same spelling)','text'],['Target %','number']],([s,v])=>{if(+v>0)save('targets',{...targets,[s]:+v})})),card('Grades',...entries('grades',x=>x.subject+': '+x.score+'% · '+x.term+' · '+x.date)))}
+  if(page===3)add(charts(S));
+  if(page===4)add(card('New goal',form([['Goal','text'],['Deadline','date']],([t,date])=>push('goals',{text:t,date},'New goal: '+t))),card('Your goals',...entries('goals',x=>x.text+(x.date?' · due '+x.date:''))),kpis(S,99));
+  if(page===5)add(card('New assignment',form([['Assignment','text'],['Due date','date']],([t,date])=>push('tasks',{text:t,date},'Assignment added: '+t))),card('Assignments',...entries('tasks',x=>x.text+(x.date?' · due '+x.date:''))));
+  if(page===6)add(card('Log a study session',form([['What did you study?','text'],['Minutes','number']],([t,m])=>{if(+m>0)push('sessions',{text:t,minutes:+m,date:today()},'Studied: '+t)}),text('Tip: close your notes and quiz yourself, then spread reviews over several days.','mut')),card('Sessions',...entries('sessions',x=>x.date+' · '+x.text+' · '+x.minutes+' min')));
+  if(page===7){const due=[...load('plans'),...S.g,...S.t].filter(x=>x.date&&!x.done).sort((a,b)=>a.date.localeCompare(b.date));add(card('Add an event',form([['Event','text'],['Date','date']],([t,date])=>push('plans',{text:t,date},'Event added: '+t))),card('Upcoming and overdue',...due.map(x=>el('div',{className:'item',textContent:x.date+(x.date<today()?' (past)':'')+' · '+x.text}))),card('Your events',...entries('plans',x=>(x.date||'No date')+' · '+x.text)))}
+  if(page===8)add(card('Add to portfolio',form([['Project or experience','text'],['What you learned','text']],([title,description])=>push('portfolio',{title,description},'Portfolio: '+title))),card('Portfolio',...entries('portfolio',x=>x.title+(x.description?' · '+x.description:''))));
+  if(page===9)add(card('Record an achievement',form([['Achievement','text']],([t])=>push('awards',{text:t},'Milestone: '+t))),card('Achievements',...entries('awards',x=>x.text)));
+  if(page===10)add(card('Summary as of '+today(),...['Goals completed: '+S.done+' of '+S.g.length,'Assignments completed: '+S.tdone+' of '+S.t.length,'Study minutes logged: '+S.s.reduce((n,x)=>n+x.minutes,0)].map(t=>el('div',{className:'item',textContent:t}))));
+  if(page===11){const i=info(),fields=[['Name',load('name','')],['Grade level',i.level],['School year',i.year],['Academic interests',i.interests],['Weekly assignment target',load('weekly','')]].map(([l,v])=>el('input',{value:v||'',placeholder:l,ariaLabel:l,title:l}));
+    const file=el('input',{type:'file',accept:'image/*',ariaLabel:'Profile photo'});file.onchange=()=>{const im=new Image();im.onload=()=>{const c=el('canvas',{width:200,height:200}),s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);save('photo',c.toDataURL('image/jpeg',.8));draw()};im.src=URL.createObjectURL(file.files[0])};
+    add(card('Your details',el('div',{className:'row'},...fields,btn('Save',()=>{const[n,level,year,interests,w]=fields.map(f=>f.value.trim());save('name',n||'Student');save('info',{level,year,interests});save('weekly',+w||0);draw()}))),card('Profile photo',file))}
+}
+let left=25*60,len=25,timer=null,filter='All',query='';
+const clock=()=>Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+function halt(){clearInterval(timer);timer=null}
+function focusCard(){const topic=el('input',{id:'topic',placeholder:'What are you studying?',value:load('topic',''),ariaLabel:'Study topic',className:'grow'});topic.oninput=()=>save('topic',topic.value);
+  const pick=el('select',{ariaLabel:'Length'},...[10,15,25,45].map(m=>el('option',{value:m,textContent:m+' min',selected:m===len})));pick.onchange=()=>{halt();len=+pick.value;left=len*60;draw()};
+  const start=()=>{if(timer){halt();return draw()}const end=Date.now()+left*1000;timer=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));const n=document.getElementById('clock');if(n)n.textContent=clock();if(!left){halt();left=len*60;const t=load('topic','')||'Focus session';push('sessions',{text:t,minutes:len,date:today()},'Studied: '+t);draw()}},500);draw()};
+  return card('Focus timer',el('div',{id:'clock',className:'big',textContent:clock()}),el('div',{className:'row'},topic,pick,btn(timer?'Pause':'Start',start),btn('Reset',()=>{halt();left=len*60;draw()},'link')),text('A finished timer is logged as a study session.','mut'))}
+function nextCard(){const rows=['tasks','goals'].flatMap(k=>load(k).map((x,i)=>({k,i,x}))).filter(r=>!r.x.done).sort((a,b)=>(a.x.date||'9999').localeCompare(b.x.date||'9999')).slice(0,5);
+  return card('Do next',...rows.map(({k,i,x})=>{const c=el('input',{type:'checkbox'});c.onchange=()=>{const a=load(k);a[i].done=true;a[i].doneAt=today();save(k,a);log('Completed: '+x.text);draw()};return el('label',{className:'item row'},c,el('span',{className:'grow',textContent:x.text}),text(x.date?(x.date<today()?'Overdue ':'Due ')+x.date:'No date','mut'))}),...(rows.length?[]:[text('Nothing waiting. Add an assignment or goal.','mut')]))}
+function rename(k,i){const a=load(k),key=a[i].title!==undefined?'title':'text',input=el('input',{value:a[i][key],ariaLabel:'Name'}),date=el('input',{type:'date',value:a[i].date||'',ariaLabel:'Date'}),d=el('dialog');
+  d.append(text('Edit entry'),el('div',{className:'row'},input,date,btn('Save',()=>{if(input.value.trim())a[i][key]=input.value.trim();if(date.value)a[i].date=date.value;save(k,a);d.remove();draw()}),btn('Cancel',()=>d.remove(),'link')));document.body.append(d);d.showModal()}
+const baseEntries=entries;entries=(k,label)=>{const nodes=baseEntries(k,label);load(k).forEach((x,i)=>nodes[i].firstChild.append(btn('Edit',()=>rename(k,i),'link')));
+  return nodes.filter((n,i)=>{const x=load(k)[i];return !x||((filter==='All'||!!x.done===(filter==='Done'))||!['goals','tasks'].includes(k))})};
+const baseDraw=draw;let shown=page;draw=()=>{if(shown!==page){filter='All';query='';shown=page}baseDraw();const app=document.getElementById('app'),h=app.firstChild;
+  if(page===0)h.after(el('div',{className:'grid wide'},nextCard(),focusCard()));
+  if(page===6)h.after(el('div',{className:'grid'},focusCard()));
+  if([4,5,6,8,9].includes(page)){const apply=()=>app.querySelectorAll('.card > .item').forEach(n=>n.hidden=!n.textContent.toLowerCase().includes(query.toLowerCase()));
+    const search=el('input',{type:'search',placeholder:'Search this page',ariaLabel:'Search',value:query,className:'grow'});search.oninput=()=>{query=search.value;apply()};
+    const tabs=page===4||page===5?['All','To do','Done'].map(f=>btn(f,()=>{filter=f;draw()},f===filter?'act':'link')):[];
+    h.after(el('div',{className:'row',style:'margin-bottom:12px'},search,...tabs));apply()}};
+draw();
+</script></body></html>
